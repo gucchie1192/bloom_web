@@ -6,7 +6,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-export default function Header({ showPrograms = false }: { showPrograms?: boolean }) {
+type HeaderProps = {
+  showPrograms?: boolean;
+  showBlog?: boolean;
+};
+
+export default function Header({ showPrograms = false, showBlog = false }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hash, setHash] = useState("");
   const pathname = usePathname();
@@ -22,7 +27,7 @@ export default function Header({ showPrograms = false }: { showPrograms?: boolea
     { href: "/", label: "ホーム" },
     { href: "/courses", label: "コース" },
     ...(showPrograms ? [{ href: "/programs", label: "指導内容" }] : []),
-    { href: "/blog", label: "英語学習コラム" },
+    ...(showBlog ? [{ href: "/blog", label: "英語学習コラム" }] : []),
     
     { href: "/booking", label: "無料体験予約" },
     { href: "/contact", label: "お問い合わせ" },
