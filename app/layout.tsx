@@ -1,3 +1,4 @@
+import { getArticles } from '@/lib/cms';
 import Analytics from '@/components/common/Analytics';
 import { programPagesEnabled } from '@/data/programs';
 import JsonLd from '@/components/common/JsonLd';
@@ -29,11 +30,13 @@ export const metadata: Metadata = {
   ...(isLocalPreview ? { robots: { index: false, follow: false } } : {}),
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const showBlog = (await getArticles()).length > 0;
+
   return (
     <html
       lang="ja"
@@ -43,9 +46,9 @@ export default function RootLayout({
         {isLocalPreview && <FullFontStyles />}
         <JsonLd data={organization} />
         <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Bloom English', url: siteUrl, inLanguage: 'ja', publisher: { '@id': `${siteUrl}/#organization` } }} />
-        <Header showPrograms={programPagesEnabled} />
+        <Header showBlog={showBlog} showPrograms={programPagesEnabled} />
         <main className="flex-1">{children}</main>
-        <Footer showPrograms={programPagesEnabled} showPrivacy={privacyApproved || isLocalPreview} />
+        <Footer showBlog={showBlog} showPrograms={programPagesEnabled} showPrivacy={privacyApproved || isLocalPreview} />
         {process.env.NODE_ENV === 'production' && (!process.env.VERCEL_ENV || process.env.VERCEL_ENV === 'production') && privacyApproved && /^G-[A-Z0-9]+$/.test(process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || '') && <Analytics measurementId={process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID!} />}
       </body>
     </html>
