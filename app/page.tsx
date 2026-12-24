@@ -20,9 +20,9 @@ export default function Home() {
       <HeroSection />
       <FeatureSection />
       <CourseSection />
+      <TestimonialsSection />
       <TeacherSection />
       <ResultsSection />
-      <TestimonialsSection />
       <FAQSection />
       <ContactCTA />
     </>
