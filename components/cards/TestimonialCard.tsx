@@ -13,7 +13,7 @@ export default function TestimonialCard({ studentName, grade, comment, rating }:
           <span key={i} className="text-yellow-400 text-lg">★</span>
         ))}
       </div>
-      <p className="text-gray-700 mb-4 italic">"{comment}"</p>
+      <p className="text-gray-700 mb-4 italic">&quot;{comment}&quot;</p>
       <div>
         <p className="font-semibold text-gray-800">{studentName}</p>
         <p className="text-sm text-gray-600">{grade}</p>

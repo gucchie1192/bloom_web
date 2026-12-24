@@ -1,10 +1,8 @@
-import CourseCard from "@/components/cards/CourseCard";
-import { courses } from "@/data/courses";
+import { pageMetadata } from '@/lib/seo';
+import CourseMenuCard from "@/components/cards/CourseMenuCard";
+import { courseMenuItems } from "@/data/courses";
 
-export const metadata = {
-  title: "コース一覧 - Bloom English",
-  description: "4技能、IELTS、個別サポートなど、目的に合わせた最適な英語コースを提供します。",
-};
+export const metadata = pageMetadata('/courses', 'コース一覧 - Bloom English', '英検・定期テスト対策の4技能総合、IELTS・アカデミック英語、動画で学ぶ英語イマージョンの3コースをご紹介します。');
 
 export default function Courses() {
   return (
@@ -13,17 +11,10 @@ export default function Courses() {
       <p className="text-lg text-gray-600 text-center mb-12">
         あなたのレベルと目標に合ったコースを選択できます。
       </p>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-        {courses.map((course) => (
-          <CourseCard
-            key={course.id}
-            title={course.title}
-            description={course.description}
-            price={course.price}
-            image={course.image}
-            level={course.level}
-            duration={course.duration}
-          />
+      <h2 className="sr-only">受講できるコース</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+        {courseMenuItems.map((course) => (
+          <CourseMenuCard key={course.id} course={course} />
         ))}
       </div>
     </div>

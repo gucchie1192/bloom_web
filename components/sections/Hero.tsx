@@ -16,7 +16,7 @@ export default function Hero() {
               <span className="text-green-700">世界とつながる力へ。</span>
             </h1>
             <p className="text-base md:text-lg text-gray-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-              Bloom Englishは、読む・書く・聞く・話すの4技能を通して、試験の先につながる英語力を育てます。
+              Bloom Englishは、読む・書く・聞く・話すの4技能を通して、世界へ視野を広げ、未来につながる英語力を育てます。
             </p>
             <div className="mt-10 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Link

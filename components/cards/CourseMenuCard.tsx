@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { ArrowRight, Globe2, GraduationCap, UserRound } from "lucide-react";
+import { ArrowRight, Globe2, GraduationCap, Video } from "lucide-react";
 import { Course } from "@/data/courses";
 
 const iconMap = {
   globe: Globe2,
   graduation: GraduationCap,
-  user: UserRound,
+  video: Video,
 };
 
 const colorStyles = {

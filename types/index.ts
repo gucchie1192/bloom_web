@@ -53,7 +53,9 @@ export interface ContactFormData {
 }
 
 export interface BookingFormData {
-  datetime: string;
+  firstChoice: string;
+  secondChoice?: string;
+  thirdChoice?: string;
   name: string;
   email: string;
   phone: string;
