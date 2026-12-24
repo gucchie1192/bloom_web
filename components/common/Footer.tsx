@@ -4,7 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import LocationAddress from "./LocationAddress";
 
-export default function Footer({ showPrograms = false, showPrivacy = false }: { showPrograms?: boolean; showPrivacy?: boolean }) {
+type FooterProps = {
+  showPrograms?: boolean;
+  showPrivacy?: boolean;
+  showBlog?: boolean;
+};
+
+export default function Footer({ showPrograms = false, showPrivacy = false, showBlog = false }: FooterProps) {
   return (
     <footer className="deferred-section bg-gray-800 text-white py-12">
       <div className="mx-auto mb-10 max-w-5xl px-4 text-stone-800"><TrialCTA location="footer" /></div>
@@ -34,7 +40,7 @@ export default function Footer({ showPrograms = false, showPrivacy = false }: { 
               <Link href="/courses" className="block text-gray-400 hover:text-white transition">コース</Link>
               
               {showPrograms && <Link href="/programs" className="block text-gray-300 hover:text-white">指導内容</Link>}
-              <Link href="/blog" className="block text-gray-300 hover:text-white">英語学習コラム</Link>
+              {showBlog && <Link href="/blog" className="block text-gray-300 hover:text-white">英語学習コラム</Link>}
               {showPrivacy && <Link href="/privacy" className="block text-gray-300 hover:text-white">個人情報とアクセス解析について</Link>}
               <Link href="/access" className="block text-gray-300 hover:text-white">アクセス</Link>
               <Link href="/booking" className="block text-gray-400 hover:text-white transition">予約</Link>
