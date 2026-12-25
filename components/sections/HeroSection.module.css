@@ -1,0 +1,35 @@
+.copy {
+  container-type: inline-size;
+}
+
+.heading {
+  /* Fit the complete second line to the text column, including on phones. */
+  font-size: min(3.25rem, 9.5cqi);
+}
+
+@keyframes heroFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fadeUp { animation: heroFadeUp 0.8s ease-out both; }
+.delay1 { animation-delay: 0.1s; }
+.delay2 { animation-delay: 0.2s; }
+.delay3 { animation-delay: 0.35s; }
+.delay4 { animation-delay: 0.5s; }
+
+.fadeUp:focus-within { animation: none; }
+
+@keyframes heroHeadingUp {
+  from { transform: translateY(18px); }
+  to { transform: translateY(0); }
+}
+.heading.fadeUp { animation-name: heroHeadingUp; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fadeUp {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

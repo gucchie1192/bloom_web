@@ -4,7 +4,7 @@ import Link from "next/link";
 
 export default function CourseSection() {
   return (
-    <section id="courses" className="bg-[#FFFDF8] py-24">
+    <section id="courses" className="deferred-section scroll-mt-24 bg-[#FFFDF8] py-12 sm:py-16">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-14">
           <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[#5F8A32] mb-4">

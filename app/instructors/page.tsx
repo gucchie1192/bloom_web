@@ -1,10 +1,8 @@
+import { pageMetadata } from '@/lib/seo';
 import InstructorCard from "@/components/cards/InstructorCard";
 import { teachers } from "@/data/teachers";
 
-export const metadata = {
-  title: "講師紹介 - English Academy",
-  description: "経験豊富なネイティブ講師が、あなたの英語学習をサポート。",
-};
+export const metadata = { ...pageMetadata('/instructors', '講師紹介｜Bloom English', 'Bloom Englishの講師紹介ページです。指導内容についてはお問い合わせください。'), robots: { index: false, follow: true } };
 
 export default function Instructors() {
   return (
@@ -13,6 +11,7 @@ export default function Instructors() {
       <p className="text-lg text-gray-600 text-center mb-12">
         経験豊富なネイティブ講師があなたをサポートします。
       </p>
+      <h2 className="sr-only">講師一覧</h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
         {teachers.map((teacher) => (
           <InstructorCard

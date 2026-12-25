@@ -1,11 +1,16 @@
+import IeltsAcademicCourse from '@/components/courses/IeltsAcademicCourse';
+import { academicDescription, academicSeoTitle } from '@/data/ielts-academic';
+import { ieltsAcademicEnabled } from '@/lib/ielts-academic';
+import TrialCTA from '@/components/common/TrialCTA';
+import { pageMetadata } from '@/lib/seo';
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { courses } from "@/data/courses";
 
 type CourseDetailPageProps = {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 };
 
 export function generateStaticParams() {
@@ -14,8 +19,9 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({ params }: CourseDetailPageProps) {
-  const course = courses.find((item) => item.id === params.id);
+export async function generateMetadata({ params }: CourseDetailPageProps) {
+  const { id } = await params;
+  const course = courses.find((item) => item.id === id);
 
   if (!course) {
     return {
@@ -23,17 +29,23 @@ export function generateMetadata({ params }: CourseDetailPageProps) {
     };
   }
 
-  return {
-    title: `${course.title} | Bloom English`,
-    description: course.description,
-  };
+  if (course.id === 'ielts' && ieltsAcademicEnabled) {
+    return pageMetadata('/courses/ielts', academicSeoTitle, academicDescription);
+  }
+
+  return pageMetadata(`/courses/${course.id}`, `${course.title} | Bloom English`, course.description);
 }
 
-export default function CourseDetailPage({ params }: CourseDetailPageProps) {
-  const course = courses.find((item) => item.id === params.id);
+export default async function CourseDetailPage({ params }: CourseDetailPageProps) {
+  const { id } = await params;
+  const course = courses.find((item) => item.id === id);
 
   if (!course) {
     notFound();
+  }
+
+  if (course.id === 'ielts' && ieltsAcademicEnabled) {
+    return <IeltsAcademicCourse course={course} />;
   }
 
   const mainColor = course.color === "green" ? "#5F8A32" : "#F26A1B";
@@ -125,32 +137,8 @@ export default function CourseDetailPage({ params }: CourseDetailPageProps) {
             </div>
           </div>
 
-          <div className="mt-12 rounded-[2rem] bg-[#FFF8EC] p-8 text-center">
-            <h2 className="text-2xl font-semibold text-[#222222]">
-              まずは無料体験でご相談ください
-            </h2>
-            <p className="mt-4 text-gray-700">
-              学習目的や現在の英語力に合わせて、最適な学習プランをご提案します。
-            </p>
+          <div className="mt-12"><TrialCTA location={`course-${id}`} /></div>
 
-            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <Link
-                href="/#contact"
-                className="inline-flex items-center justify-center rounded-full bg-[#F26A1B] px-8 py-4 font-semibold text-white shadow-md transition hover:bg-[#d95712]"
-              >
-                無料体験はこちら
-                <span className="ml-3">›</span>
-              </Link>
-
-              <Link
-                href="/#courses"
-                className="inline-flex items-center justify-center rounded-full border border-[#5F8A32] bg-white px-8 py-4 font-semibold text-[#5F8A32] transition hover:bg-[#EEF5E8]"
-              >
-                他のコースを見る
-                <span className="ml-3">›</span>
-              </Link>
-            </div>
-          </div>
         </div>
       </section>
     </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 interface CourseCardProps {
   title: string;
   description: string;
@@ -10,7 +11,7 @@ interface CourseCardProps {
 export default function CourseCard({ title, description, price, image, level, duration }: CourseCardProps) {
   return (
     <div className="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
-      {image && <img src={image} alt={title} className="w-full h-48 object-cover" />}
+      {image && <Image unoptimized width={1200} height={800} src={image} alt={title} className="w-full h-48 object-cover" />}
       <div className="p-6">
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-lg font-semibold text-gray-800">{title}</h3>

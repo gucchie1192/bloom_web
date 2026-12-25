@@ -1,22 +1,53 @@
-import TestimonialCard from "@/components/cards/TestimonialCard";
-import { testimonials } from "@/data/testimonials";
+import { publishedTestimonials } from "@/data/testimonials";
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-16 md:py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">生徒の声</h2>
-        <p className="text-center text-gray-600 mb-12">実際に通う生徒からのメッセージ</p>
-        
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {testimonials.map((testimonial) => (
-            <TestimonialCard
+    <section
+      id="voices"
+      aria-labelledby="voices-heading"
+      className="scroll-mt-28 bg-[#FFFDF8] px-6 py-12 sm:px-8 sm:py-16"
+    >
+      <div className="mx-auto max-w-5xl">
+        <div className="mb-8 text-center sm:mb-10">
+          <h2
+            id="voices-heading"
+            className="text-3xl font-bold text-[#5F8A32] md:text-4xl"
+          >
+            生徒・保護者の声
+          </h2>
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-4 h-1 w-16 rounded-full bg-[#F26A1B]"
+          />
+        </div>
+
+        <div className="space-y-6">
+          {publishedTestimonials.map((testimonial) => (
+            <article
               key={testimonial.id}
-              studentName={testimonial.studentName}
-              grade={testimonial.grade}
-              comment={testimonial.comment}
-              rating={testimonial.rating}
-            />
+              aria-labelledby={testimonial.id}
+              className="rounded-3xl border border-[#E5E8D9] bg-white p-6 shadow-sm sm:p-10"
+            >
+              <header className="border-b border-[#E5E8D9] pb-5">
+                <p className="mb-2 text-sm font-bold text-[#5F8A32]">
+                  回答者
+                </p>
+                <h3
+                  id={testimonial.id}
+                  className="text-xl font-bold text-[#5F8A32] sm:text-2xl"
+                >
+                  {testimonial.respondent}
+                </h3>
+              </header>
+              <div className="mt-6">
+                <p className="mb-3 text-sm font-bold text-[#5F8A32]">感想</p>
+                <blockquote className="space-y-5 text-base leading-loose text-[#374151] sm:text-[17px]">
+                  {testimonial.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </blockquote>
+              </div>
+            </article>
           ))}
         </div>
       </div>

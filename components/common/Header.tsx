@@ -1,11 +1,17 @@
-
 "use client";
+import { logoPath } from '@/data/brand';
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
-export default function Header() {
+type HeaderProps = {
+  showPrograms?: boolean;
+  showBlog?: boolean;
+};
+
+export default function Header({ showPrograms = false, showBlog = false }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [hash, setHash] = useState("");
   const pathname = usePathname();
@@ -19,18 +25,18 @@ export default function Header() {
 
   const navItems = [
     { href: "/", label: "ホーム" },
-    { href: "/#courses", label: "コース" },
-    { href: "/instructors", label: "講師" },
+    { href: "/courses", label: "コース" },
+    ...(showPrograms ? [{ href: "/programs", label: "指導内容" }] : []),
+    ...(showBlog ? [{ href: "/blog", label: "英語学習コラム" }] : []),
     
-    { href: "/results", label: "実績" },
-    { href: "/booking", label: "予約" },
+    { href: "/booking", label: "無料体験予約" },
     { href: "/contact", label: "お問い合わせ" },
   ];
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/" && !hash;
-    if (href.startsWith("/#")) return pathname === "/" && hash === href.slice(2);
-    return pathname === href;
+    if (href.startsWith("/#")) return pathname === "/" && hash === href.slice(1);
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
@@ -41,14 +47,20 @@ export default function Header() {
           className="flex items-center shrink-0"
           aria-label="BloomEnglish トップページへ"
         >
-          <img
-            src="/images/bloomenglish-logo.png"
+          <Image
+            src={logoPath}
+            unoptimized
+            loading="eager"
+            fetchPriority="low"
             alt="BloomEnglish ロゴ"
+            width={715}
+            height={349}
+            sizes="(min-width: 1024px) 190px, (min-width: 640px) 160px, 130px"
             className="block h-auto w-[130px] object-contain sm:w-[160px] lg:w-[190px]"
           />
         </Link>
 
-        <nav className="hidden items-center gap-5 text-sm tracking-wide md:flex">
+        <nav className="hidden items-center gap-1 text-sm tracking-wide xl:flex">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -67,10 +79,14 @@ export default function Header() {
           ))}
         </nav>
 
+        <Link href="/booking" data-cta-location="header" className="ml-auto mr-3 hidden rounded-full bg-[#F26A1B] px-4 py-3 text-sm font-bold text-white sm:inline-flex xl:ml-3">無料体験レッスンを申し込む</Link>
+        <Link href="/booking" data-cta-location="header-mobile" className="ml-auto mr-2 rounded-full bg-[#F26A1B] px-3 py-3 text-sm font-bold text-white sm:hidden">無料体験</Link>
         <button
           onClick={() => setIsMenuOpen(!isMenuOpen)}
-          className="rounded-full border border-gray-200 bg-white p-2 text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F26A1B] md:hidden"
+          className="rounded-full border border-gray-200 bg-white p-2 text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-[#F26A1B] xl:hidden"
           aria-label="メニュー"
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-menu"
         >
           <svg
             className="h-5 w-5"
@@ -89,7 +105,7 @@ export default function Header() {
       </div>
 
       {isMenuOpen && (
-        <nav className="border-t border-gray-200 bg-gray-50 md:hidden">
+        <nav id="mobile-menu" aria-label="モバイルナビゲーション" className="border-t border-gray-200 bg-gray-50 xl:hidden">
           <div className="container mx-auto space-y-2 px-6 py-4">
             {navItems.map((item) => (
               <Link

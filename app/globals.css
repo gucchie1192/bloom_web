@@ -5,6 +5,8 @@
   --foreground: #171717;
   --color-orange: #FF6B35;
   --color-green: #4CAF50;
+  --font-noto-sans-jp: var(--font-critical-sans), "Bloom Sans Full";
+  --font-noto-serif-jp: var(--font-critical-serif), "Bloom Serif Full";
 }
 
 @theme inline {
@@ -14,7 +16,7 @@
   --color-green: var(--color-green);
   --font-sans: var(--font-noto-sans-jp);
   --font-serif: var(--font-noto-serif-jp);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, monospace;
 }
 
 /* 英語塾サイトなので、勝手にダークモード化しない */
@@ -28,4 +30,25 @@ h1,
 h2,
 h3 {
   font-family: var(--font-noto-serif-jp), serif;
+}
+
+/* CMSの長い文章・画像・表が小さい画面からはみ出さないようにする。 */
+.article-body { font-size: 1rem; line-height: 2; overflow-wrap: anywhere; }
+.article-body h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.5; font-weight: 700; }
+.article-body h2 { margin: 2rem 0 1rem; font-size: 1.5rem; font-weight: 700; color: #5F8A32; }
+.article-body h3 { margin: 1.5rem 0 1rem; font-size: 1.25rem; font-weight: 700; }
+.article-body p, .article-body figure, .article-body blockquote { margin: 1rem 0; }
+.article-body img { max-width: 100%; height: auto; border-radius: 1rem; }
+.article-body ul { list-style: disc; padding-left: 1.5rem; }
+.article-body ol { list-style: decimal; padding-left: 1.5rem; }
+.article-body a { text-decoration: underline; text-underline-offset: .2em; color: #315719; }
+.article-body blockquote { border-left: 4px solid #5F8A32; padding-left: 1rem; }
+.article-body table { display: block; max-width: 100%; overflow-x: auto; }
+.article-body th, .article-body td { border: 1px solid #ddd; padding: .5rem; }
+.article-body pre { overflow-x: auto; padding: 1rem; background: #fff; }
+a:focus-visible, button:focus-visible { outline: 3px solid #315719; outline-offset: 4px; }
+
+/* 本文はHTMLに保持し、画面外の描画・文字レイアウトだけを遅らせる。 */
+@supports (content-visibility: auto) {
+  .deferred-section { content-visibility: auto; contain-intrinsic-size: auto 800px; }
 }

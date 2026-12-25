@@ -1,0 +1,90 @@
+{
+  "sources": {
+    "hero": "388329fdfb55b3dae461e63be257482e9afb99bec61f98a66f15740a6ffe698a",
+    "logo": "f142a1adc0e394c9e425d52fff86ac3c20bd3d21ec62ff6ce5b2d3ed3dd405db"
+  },
+  "hero": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 384,
+        "format": "webp",
+        "path": "/images/optimized/hero-388329fdfb-384.webp",
+        "bytes": 44230
+      },
+      {
+        "width": 384,
+        "format": "avif",
+        "path": "/images/optimized/hero-388329fdfb-384.avif",
+        "bytes": 58418
+      },
+      {
+        "width": 640,
+        "format": "webp",
+        "path": "/images/optimized/hero-388329fdfb-640.webp",
+        "bytes": 99402
+      },
+      {
+        "width": 640,
+        "format": "avif",
+        "path": "/images/optimized/hero-388329fdfb-640.avif",
+        "bytes": 118590
+      },
+      {
+        "width": 750,
+        "format": "webp",
+        "path": "/images/optimized/hero-388329fdfb-750.webp",
+        "bytes": 125546
+      },
+      {
+        "width": 750,
+        "format": "avif",
+        "path": "/images/optimized/hero-388329fdfb-750.avif",
+        "bytes": 146111
+      },
+      {
+        "width": 828,
+        "format": "webp",
+        "path": "/images/optimized/hero-388329fdfb-828.webp",
+        "bytes": 145626
+      },
+      {
+        "width": 828,
+        "format": "avif",
+        "path": "/images/optimized/hero-388329fdfb-828.avif",
+        "bytes": 165396
+      },
+      {
+        "width": 1080,
+        "format": "webp",
+        "path": "/images/optimized/hero-388329fdfb-1080.webp",
+        "bytes": 219176
+      },
+      {
+        "width": 1080,
+        "format": "avif",
+        "path": "/images/optimized/hero-388329fdfb-1080.avif",
+        "bytes": 231079
+      },
+      {
+        "width": 1536,
+        "format": "webp",
+        "path": "/images/optimized/hero-388329fdfb-1536.webp",
+        "bytes": 375980
+      },
+      {
+        "width": 1536,
+        "format": "avif",
+        "path": "/images/optimized/hero-388329fdfb-1536.avif",
+        "bytes": 374752
+      }
+    ],
+    "psnrWebp": 42.82472811415901
+  },
+  "logo": {
+    "path": "/images/optimized/logo-f142a1adc0.webp",
+    "bytes": 58428,
+    "pixelIdentical": true
+  }
+}
