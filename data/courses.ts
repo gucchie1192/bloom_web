@@ -19,7 +19,7 @@ export const courses: CourseDetail[] = [
     target: '留学志望者・高校生',
     description: 'IELTS対策から留学準備まで、アカデミックな場面で必要な英語力を実践的に養成します。',
     goal: 'IELTS目標スコア達成、留学準備完成',
-    price: '月額 15,000円〜',
+    price: '月額 11,000円〜',
     level: 'アカデミック',
     duration: '6～12ヶ月',
     features: ['IELTS対策', '留学準備', 'アカデミック語彙'],
